@@ -1,0 +1,135 @@
+# 🎫 Event Management System (EMS) – Django REST Framework API
+
+This is a full-featured **Event Management API** built using **Django REST Framework (DRF)**.  
+It allows users to:
+
+- Create & manage events  
+- RSVP to events  
+- Leave reviews  
+- Access private/public events  
+- Use JWT-based authentication  
+- Enjoy pagination, filtering, and search  
+
+This assignment demonstrates strong knowledge of Django, DRF, permissions, authentication, API design, and backend development.
+
+---
+
+# 🚀 Features Implemented
+
+## 🔐 Authentication (JWT)
+- Login using JWT Access + Refresh tokens.
+- Secure all API endpoints.
+- Token endpoints:
+  - `/api/auth/token/`
+  - `/api/auth/token/refresh/`
+
+---
+
+## 👤 User Profile
+Extends Django user using One-to-One relation.
+
+Fields include:
+- full_name  
+- bio  
+- location  
+- profile_picture  
+
+Serializer included.
+
+---
+
+## 🎉 Event Management
+Users can create, update, delete and view events.
+
+### Event Fields
+- title  
+- description  
+- organizer  
+- location  
+- start_time  
+- end_time  
+- is_public  
+- invited_users  
+- created_at  
+- updated_at  
+
+### Event Endpoints
+| Method | URL | Description |
+|--------|------|-------------|
+| POST | `/api/events/` | Create event |
+| GET | `/api/events/` | List events (pagination + filter + search) |
+| GET | `/api/events/{id}/` | Event details |
+| PUT | `/api/events/{id}/` | Update event (organizer only) |
+| DELETE | `/api/events/{id}/` | Delete event (organizer only) |
+
+---
+
+# ⭐ RSVP System
+
+Users can respond to events with:
+- Going  
+- Maybe  
+- Not Going  
+
+### RSVP Endpoints
+
+| Method | URL | Description |
+|--------|------|-------------|
+| POST | `/api/events/{event_id}/rsvp/` | Create RSVP |
+| PATCH | `/api/events/{event_id}/rsvp/{id}/` | Update RSVP |
+
+---
+
+# 📝 Reviews System
+
+Users can rate and comment on events.
+
+### Review Endpoints
+
+| Method | URL | Description |
+|--------|------|-------------|
+| POST | `/api/events/{event_id}/reviews/` | Add review |
+| GET | `/api/events/{event_id}/reviews/` | List reviews |
+
+---
+
+# 🔐 Custom Permissions Implemented
+
+### ✔ Organizer Permission
+Only event organizer can:
+- update  
+- delete  
+
+### ✔ Private Event Access
+If an event is **private**, only:
+- organizer  
+- invited users  
+
+can view its details.
+
+---
+
+# 🔍 Pagination, Filtering & Search
+
+### Filtering Fields:
+- title  
+- location  
+- organizer username  
+
+### Search Feature:
+Search events by title.
+
+### Pagination:
+- Page size: 5 (configurable)
+
+---
+
+# 🛠 Installation & Setup
+
+## 1️⃣ Create Virtual Environment
+```bash
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
